@@ -23,7 +23,6 @@ request.interceptors.response.use(
   res => res.data,
   err => {
     (err.response && err.response.status === 401) {
-
     }
     return Promise.reject(err)
   }
