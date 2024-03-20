@@ -1,10 +1,10 @@
 //  封装axios请求方法
+import axios, { Method } from 'axios';
+import { ElMessage } from 'element-plus';
 
-import axios, { Axios, AxiosRequestConfig, Method } from 'axios';
-
-export const baseURL = 'http://127.0.0.1:3001';
+export const baseURL = 'http://8.138.132.154:3001';
 const request = axios.create({
-  baseURL: import.meta.env.VITE_APP_BASE_API,
+  baseURL,
   timeout: 5000
 });
 
@@ -20,15 +20,24 @@ request.interceptors.request.use(
 );
 
 request.interceptors.response.use(
-  res => res.data,
-  err => {
-    (err.response && err.response.status === 401) {
+  res => {
+    if (res.data.status === 400) {
+      ElMessage.error('账号或密码错误')
+      return Promise.reject(res.data.message)
     }
-    return Promise.reject(err)
+    return res.data
+  },
+  err => {
+    console.log('axios', err);
+    if (err.response && err.response.status === 401) {
+
+    }
+    ElMessage.error('请求失败，请稍后重试')
+    return Promise.reject(err.response)
   }
 )
 
-export default (url: string, method: Method | string, submitData: object) {
+export default (url: string, method: Method | string, submitData: object) => {
   return request({
     url,
     method,
