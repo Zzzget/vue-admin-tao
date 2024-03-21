@@ -13,7 +13,8 @@ const routes = [
   },
   {
     path: '/care',
-    component: Layout
+    component: Layout,
+    children: [{ path: '/Home' }]
   }
 ];
 
@@ -26,7 +27,7 @@ router.beforeEach(async (to, from) => {
   const usersStroe = useUsersStore();
 
   if (to.name !== 'login' && !usersStroe.token) {
-    console.log('重定向');
+    console.log('路由拦截');
     return { name: 'login' };
   }
 });

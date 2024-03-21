@@ -1,8 +1,10 @@
 //  封装axios请求方法
 
 import axios, { Axios, AxiosRequestConfig, Method } from 'axios';
+import { useUsersStore } from '@/store/users';
+import router from '@/router';
 
-export const baseURL = 'http://127.0.0.1:3001';
+export const baseURL = '8.138.132.154:3001';
 const request = axios.create({
   baseURL: import.meta.env.VITE_APP_BASE_API,
   timeout: 5000
@@ -22,16 +24,20 @@ request.interceptors.request.use(
 request.interceptors.response.use(
   res => res.data,
   err => {
-    (err.response && err.response.status === 401) {
+    if (err.response && err.response.status === 401) {
+      const usersStroe = useUsersStore();
+      usersStroe.emptyToken();
+      // 路由重定向
+      router.push('/');
     }
-    return Promise.reject(err)
+    return Promise.reject(err);
   }
-)
+);
 
-export default (url: string, method: Method | string, submitData: object) {
+export default (url: string, method: Method | string, submitData: object) => {
   return request({
     url,
     method,
     [method.toLowerCase() === 'get' ? 'params' : 'data']: submitData
-  })
-}
+  });
+};

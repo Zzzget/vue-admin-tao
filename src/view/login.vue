@@ -1,7 +1,8 @@
 <template>
-  <div>登录页</div>
+  <div>登录</div>
 </template>
 
-<script setup lang="ts" name="Login"></script>
+<script setup lang="ts"></script>
+<script></script>
 
 <style></style>
