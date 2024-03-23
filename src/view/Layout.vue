@@ -32,7 +32,7 @@ const handleClose = (key: string, keyPath: string[]) => {
 
 <template>
   <div class="common-layout">
-    <el-container>
+    <el-container style="height: 100%">
       <el-header>
         <el-menu :default-active="activeIndex" class="el-menu-demo" mode="horizontal" :ellipsis="false"
           @select="headerHandleSelect" background-color="#545c64" text-color="#fff" active-text-color="#fff">
@@ -45,12 +45,12 @@ const handleClose = (key: string, keyPath: string[]) => {
           </el-sub-menu>
         </el-menu>
       </el-header>
-      <el-container>
+      <el-container style="height: calc(100% - 60px)">
         <el-aside width="200px">
-          <el-col :span="12">
+          <el-col :span="12" style="height:100%">
             <el-menu router unique-opened active-text-color="#ffd04b" background-color="#545c64"
-              class="el-menu-vertical-demo" default-active="1" text-color="#fff" @open="handleOpen"
-              @close="handleClose">
+              class="el-menu-vertical-demo" default-active="1" text-color="#fff" @open="handleOpen" @close="handleClose"
+              style="height:100%">
               <el-menu-item index="1" route="/home/usersystem"> <el-icon>
                   <user />
                 </el-icon>
@@ -86,7 +86,7 @@ const handleClose = (key: string, keyPath: string[]) => {
             </el-menu>
           </el-col>
         </el-aside>
-        <el-main style="background-color: pink;padding: 10px">
+        <el-main style="padding: 10px">
           <router-view />
         </el-main>
       </el-container>
@@ -104,7 +104,7 @@ const handleClose = (key: string, keyPath: string[]) => {
 .common-layout {
   min-width: 1280px;
   width: 100%;
-  height: 100vh;
+  height: calc(100vh - 20px);
 
   .el-menu-demo {
     align-items: center;

@@ -43,7 +43,7 @@ const filterTableData = computed(() =>
 
 <template>
   <el-input class="serach-input" v-model="search" size="small" placeholder="搜素用户名" />
-  <el-table highlight-current-row :data="filterTableData" height="250" style="width: 100%">
+  <el-table highlight-current-row :data="filterTableData" class="show-table">
     <el-table-column fixed prop="id" label="用户ID" width="100" />
     <el-table-column prop="name" label="用户名" />
     <el-table-column prop="name" label="电话号码">
@@ -74,5 +74,10 @@ const filterTableData = computed(() =>
 .serach-input {
   margin-bottom: 10px;
   height: 30px
+}
+
+.show-table {
+  height: calc(100% - 40px);
+  width: 100%;
 }
 </style>
