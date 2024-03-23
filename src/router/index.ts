@@ -1,19 +1,38 @@
 import { createRouter, createWebHashHistory } from 'vue-router';
 import { useUsersStore } from '@/store';
 
-// 页面
-import Login from '@/view/login.vue';
-import Layout from '@/view/Layout.vue';
-
 const routes = [
   {
     path: '/',
     name: 'login',
-    component: Login
+    component: () => import('@/view/login.vue')
   },
   {
     path: '/home',
-    component: Layout
+    component: () => import('@/view/Layout.vue'),
+    redirect: '/home/usersystem',
+    children: [
+      {
+        path: '/home/usersystem',
+        component: () => import('@/view/layout/UserSystem.vue')
+      },
+      {
+        path: '/home/teamlist',
+        component: () => import('@/view/layout/team/TeamList.vue')
+      },
+      {
+        path: '/home/taskcategorize',
+        component: () => import('@/view/layout/task/TaskCategorize.vue')
+      },
+      {
+        path: '/home/tasklist',
+        component: () => import('@/view/layout/task/TaskList.vue')
+      },
+      {
+        path: '/home/newslist',
+        component: () => import('@/view/layout/news/NewsList.vue')
+      },
+    ]
   }
 ];
 

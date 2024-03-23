@@ -23,8 +23,8 @@
 <script setup lang="ts" name="Login">
 import { getCurrentInstance, reactive, ref } from 'vue'
 import type { FormInstance, FormRules } from 'element-plus'
-import APIManger from '@/APIManger';
 import { useUsersStore } from '@/store';
+import { loginServe } from '@/APIManger/login/loginServe'
 import { useRouter } from 'vue-router';
 
 const router = useRouter()
@@ -53,21 +53,20 @@ const userStore = useUsersStore()
 
 const submitForm = () => {
   loading.value = true
-  setTimeout(() => {
-    APIManger.loginServe({
-      account: infoForm.account,
-      password: infoForm.password
-    }).then((res: any) => {
-      globalProxy.$message({
-        message: '登录成功',
-        type: 'success'
-      })
-      userStore.setToken(res.data.token)
-      router.replace('/home')
-    }).finally(() => {
-      loading.value = false
+  loginServe({
+    account: infoForm.account,
+    password: infoForm.password
+  }).then((res: any) => {
+    globalProxy.$message({
+      message: '登录成功',
+      type: 'success'
     })
-  }, 1000);
+    userStore.setToken(res.data.token)
+    userStore.setAdminName(res.data.adminName)
+    router.replace('/home')
+  }).finally(() => {
+    loading.value = false
+  })
 }
 </script>
 
