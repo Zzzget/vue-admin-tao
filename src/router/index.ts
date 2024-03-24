@@ -1,5 +1,5 @@
 import { createRouter, createWebHashHistory } from 'vue-router';
-import { useUsersStore } from '@/store/users';
+import { useUsersStore } from '@/store';
 
 // 页面
 import Login from '@/view/login.vue';
@@ -12,9 +12,8 @@ const routes = [
     component: Login
   },
   {
-    path: '/care',
-    component: Layout,
-    children: [{ path: '/Home' }]
+    path: '/home',
+    component: Layout
   }
 ];
 

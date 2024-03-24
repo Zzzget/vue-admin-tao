@@ -1,12 +1,13 @@
 //  封装axios请求方法
-
-import axios, { Axios, AxiosRequestConfig, Method } from 'axios';
-import { useUsersStore } from '@/store/users';
 import router from '@/router';
+import { useUsersStore } from '@/store/users';
 
-export const baseURL = '8.138.132.154:3001';
+import axios, { Method } from 'axios';
+import { ElMessage } from 'element-plus';
+
+export const baseURL = 'http://8.138.132.154:3001';
 const request = axios.create({
-  baseURL: import.meta.env.VITE_APP_BASE_API,
+  baseURL,
   timeout: 5000
 });
 
@@ -22,7 +23,13 @@ request.interceptors.request.use(
 );
 
 request.interceptors.response.use(
-  res => res.data,
+  res => {
+    if (res.data.status === 400) {
+      ElMessage.error('账号或密码错误');
+      return Promise.reject(res.data.message);
+    }
+    return res.data;
+  },
   err => {
     if (err.response && err.response.status === 401) {
       const usersStroe = useUsersStore();
@@ -30,7 +37,11 @@ request.interceptors.response.use(
       // 路由重定向
       router.push('/');
     }
-    return Promise.reject(err);
+    console.log('axios', err);
+    if (err.response && err.response.status === 401) {
+    }
+    ElMessage.error('请求失败，请稍后重试');
+    return Promise.reject(err.response);
   }
 );
 
