@@ -2,9 +2,10 @@
 import router from '@/router';
 import { useUsersStore } from '@/store/users';
 
+// import { useUsersStore } from '@/store';
 import axios, { Method } from 'axios';
 import { ElMessage } from 'element-plus';
-
+const userStore = useUsersStore();
 export const baseURL = 'http://8.138.132.154:3001';
 const request = axios.create({
   baseURL,
@@ -13,8 +14,8 @@ const request = axios.create({
 
 request.interceptors.request.use(
   config => {
-    const token = localStorage.getItem('Token');
-    config.headers.Authorization = `Bearer ${token}`;
+    const token = userStore.token;
+    config.headers.Authorization = token;
     return config;
   },
   err => {
@@ -24,9 +25,9 @@ request.interceptors.request.use(
 
 request.interceptors.response.use(
   res => {
-    if (res.data.status === 400) {
-      ElMessage.error('账号或密码错误');
-      return Promise.reject(res.data.message);
+    if (res.data.status !== 200) {
+      ElMessage.error(res.data.message || res.data.errorMessage);
+      return Promise.reject(res.data);
     }
     return res.data;
   },
@@ -45,7 +46,7 @@ request.interceptors.response.use(
   }
 );
 
-export default (url: string, method: Method | string, submitData: object) => {
+export default (url: string, method: Method | string, submitData?: object) => {
   return request({
     url,
     method,

@@ -5,12 +5,11 @@
     </div>
     <el-form
       ref="ruleFormRef"
-      style="width: 300px"
       :model="infoForm"
       status-icon
       :rules="rules"
       label-width="auto"
-      class="demo-ruleForm"
+      class="demo-ruleForm info_form"
     >
       <el-form-item label="账号" prop="account">
         <el-input v-model="infoForm.account" type="input" />
@@ -30,8 +29,8 @@
 <script setup lang="ts" name="Login">
 import { getCurrentInstance, reactive, ref } from 'vue';
 import type { FormInstance, FormRules } from 'element-plus';
-import APIManger from '@/APIManger';
 import { useUsersStore } from '@/store';
+import { loginServe } from '@/APIManger/login/loginServe';
 import { useRouter } from 'vue-router';
 
 const router = useRouter();
@@ -57,32 +56,31 @@ const userStore = useUsersStore();
 
 const submitForm = () => {
   loading.value = true;
-  setTimeout(() => {
-    APIManger.loginServe({
-      account: infoForm.account,
-      password: infoForm.password
-    })
-      .then((res: any) => {
-        globalProxy.$message({
-          message: '登录成功',
-          type: 'success'
-        });
-        userStore.setToken(res.data.token);
-        router.replace('/home');
-      })
-      .finally(() => {
-        loading.value = false;
+  loginServe({
+    account: infoForm.account,
+    password: infoForm.password
+  })
+    .then((res: any) => {
+      globalProxy.$message({
+        message: '登录成功',
+        type: 'success'
       });
-  }, 1000);
+      userStore.setToken(res.data.token);
+      userStore.setAdminName(res.data.adminName);
+      router.replace('/home');
+    })
+    .finally(() => {
+      loading.value = false;
+    });
 };
 </script>
 
 <style lang="scss" scoped>
 .login_container {
+  min-width: 300px;
   background-image: url('@/assets/image/index_background.jpg');
   background-size: 100% 100%;
-  height: 100%;
-  align-items: center;
+  height: calc(100vh - 20px);
 }
 
 .avatat_box {
@@ -93,8 +91,6 @@ const submitForm = () => {
   padding: 10px;
   box-shadow: 0 0 10px #ddd;
   margin: 0.625rem auto;
-  // left: 50%;
-  // transform: translate(-50%, -50%);
   background-color: #fff;
 
   img {
@@ -104,7 +100,10 @@ const submitForm = () => {
     background-color: #eee;
   }
 }
-
+.info_form {
+  width: 300px;
+  margin: auto;
+}
 .buttonStyle {
   display: flex;
   flex: 1;

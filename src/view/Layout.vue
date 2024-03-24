@@ -1,38 +1,44 @@
 <script setup lang="ts">
+import router from '@/router';
+import { useUsersStore } from '@/store';
 import { ref } from 'vue';
 const activeIndex = ref('1');
-const handleSelect = (key: string, keyPath: string[]) => {
-  console.log(key, keyPath);
+const userStore = useUsersStore();
+
+const headerHandleSelect = (key: string, _keyPath: string[]) => {
+  switch (key) {
+    case '1-1':
+      console.log('打开个人资料');
+
+      break;
+    case '1-2':
+      localStorage.clear();
+      userStore.resetUserInfo();
+      router.replace('/');
+      break;
+    default:
+      break;
+  }
 };
 
-const isCollapse = ref<boolean>(false);
-const openMenu = (newCollapse: boolean) => {
-  console.log(newCollapse);
-
-  isCollapse.value = newCollapse;
-};
 const handleOpen = (key: string, keyPath: string[]) => {
   console.log(key, keyPath);
 };
 const handleClose = (key: string, keyPath: string[]) => {
-  console.log(key, keyPath);
-};
-
-const logout = () => {
-  console.log('logout');
+  console.log('handleClose', key, keyPath);
 };
 </script>
 
 <template>
   <div class="common-layout">
-    <el-container>
+    <el-container style="height: 100%">
       <el-header>
         <el-menu
           :default-active="activeIndex"
           class="el-menu-demo"
           mode="horizontal"
           :ellipsis="false"
-          @select="handleSelect"
+          @select="headerHandleSelect"
           background-color="#545c64"
           text-color="#fff"
           active-text-color="#fff"
@@ -40,41 +46,66 @@ const logout = () => {
           <div class="heade-title-text">宅天使后台管理系统</div>
           <div class="flex-grow" />
           <el-sub-menu index="1">
-            <template #title>我的</template>
+            <template #title>{{ userStore.adminName }}</template>
             <el-menu-item index="1-1">个人资料</el-menu-item>
-            <el-menu-item index="1-2" @click="logout">退出登录</el-menu-item>
+            <el-menu-item index="1-2">退出登录</el-menu-item>
           </el-sub-menu>
         </el-menu>
       </el-header>
-      <el-container>
+      <el-container style="height: calc(100% - 60px)">
         <el-aside width="200px">
-          <el-radio-group v-model="isCollapse" style="margin-bottom: 20px">
-            <el-radio-button :value="false" @click="openMenu(false)">expand</el-radio-button>
-            <el-radio-button :value="true" @click="openMenu(true)">collapse</el-radio-button>
-          </el-radio-group>
-          <el-menu
-            default-active="1"
-            class="el-menu-vertical-demo"
-            :collapse="isCollapse"
-            @open="handleOpen"
-            @close="handleClose"
-          >
-            <el-sub-menu index="1">
-              <template #title>
+          <el-col :span="12" style="height: 100%">
+            <el-menu
+              router
+              unique-opened
+              active-text-color="#ffd04b"
+              background-color="#545c64"
+              class="el-menu-vertical-demo"
+              default-active="1"
+              text-color="#fff"
+              @open="handleOpen"
+              @close="handleClose"
+              style="height: 100%"
+            >
+              <el-menu-item index="1" route="/home/usersystem">
                 <el-icon>
-                  <location />
+                  <user />
                 </el-icon>
-                <span>Navigator One</span>
-              </template>
-              <el-menu-item-group>
-                <el-menu-item index="1-1">item one</el-menu-item>
-                <el-menu-item index="1-2">item two</el-menu-item>
-              </el-menu-item-group>
-            </el-sub-menu>
-          </el-menu>
+                <span>用户系统</span></el-menu-item
+              >
+              <el-sub-menu index="2">
+                <template #title>
+                  <el-icon>
+                    <folder />
+                  </el-icon>
+                  <span>团队系统</span>
+                </template>
+                <el-menu-item index="2-1" route="/home/teamlist">团队列表</el-menu-item>
+              </el-sub-menu>
+              <el-sub-menu index="3">
+                <template #title>
+                  <el-icon>
+                    <folder />
+                  </el-icon>
+                  <span>任务系统</span>
+                </template>
+                <el-menu-item index="3-1" route="/home/taskcategorize">任务分类</el-menu-item>
+                <el-menu-item index="3-2" route="/home/tasklist">任务列表</el-menu-item>
+              </el-sub-menu>
+              <el-sub-menu index="4">
+                <template #title>
+                  <el-icon>
+                    <folder />
+                  </el-icon>
+                  <span>新闻系统</span>
+                </template>
+                <el-menu-item index="4-1" route="/home/newslist">新闻列表</el-menu-item>
+              </el-sub-menu>
+            </el-menu>
+          </el-col>
         </el-aside>
-        <el-main style="background-color: pink">
-          <div>内容</div>
+        <el-main style="padding: 10px">
+          <router-view />
         </el-main>
       </el-container>
     </el-container>
@@ -83,9 +114,9 @@ const logout = () => {
 
 <style lang="scss" scoped>
 .common-layout {
+  min-width: 1280px;
   width: 100%;
-  // height: ;
-  background-color: aquamarine;
+  height: calc(100vh - 20px);
 
   .el-menu-demo {
     align-items: center;
