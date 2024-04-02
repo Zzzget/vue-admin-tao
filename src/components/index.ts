@@ -13,7 +13,7 @@ const autoImportFn = import.meta.glob('../components/**/*.vue', { eager: true })
 export default {
   install(app: App) {
     Object.keys(autoImportFn).forEach(path => {
-      // console.log(autoImportFn[path]);
+      console.log(autoImportFn[path]);
       const component = autoImportFn[path].default;
       // console.log(component.name, path);
       app.component(component.name, component);

@@ -1,28 +1,30 @@
 <template>
   <div class="login_container">
-    <div class="avatat_box">
-      <img src="@/assets/image/QQ图片20220214191622.jpg" alt="图片" />
-    </div>
-    <el-form
-      ref="ruleFormRef"
-      :model="infoForm"
-      status-icon
-      :rules="rules"
-      label-width="auto"
-      class="demo-ruleForm info_form"
-    >
-      <el-form-item label="账号" prop="account">
-        <el-input v-model="infoForm.account" type="input" />
-      </el-form-item>
-      <el-form-item label="密码" prop="password">
-        <el-input v-model="infoForm.password" type="password" show-password />
-      </el-form-item>
-      <el-form-item>
-        <div class="buttonStyle">
+    <div class="login_box">
+      <div class="avatat_box">
+        <img src="http://8.138.132.154:8080/stroage/laoyouzhaiyi.png" alt="图片" />
+      </div>
+      <el-form
+        ref="ruleFormRef"
+        :model="infoForm"
+        status-icon
+        :rules="rules"
+        label-width="auto"
+        class="demo-ruleForm info_form"
+      >
+        <el-form-item label="账号" prop="account">
+          <el-input v-model="infoForm.account" type="input" />
+        </el-form-item>
+        <el-form-item label="密码" prop="password">
+          <el-input v-model="infoForm.password" type="password" show-password />
+        </el-form-item>
+        <el-form-item>
+          <!-- <div class="buttonStyle"> -->
           <el-button :loading="loading" type="primary" @click="submitForm()">登录</el-button>
-        </div>
-      </el-form-item>
-    </el-form>
+          <!-- </div> -->
+        </el-form-item>
+      </el-form>
+    </div>
   </div>
 </template>
 
@@ -75,22 +77,31 @@ const submitForm = () => {
 };
 </script>
 
-<style lang="scss" scoped>
+<style lang="scss">
 .login_container {
   min-width: 300px;
-  background-image: url('@/assets/image/index_background.jpg');
   background-size: 100% 100%;
   height: calc(100vh - 20px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  .login_box {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
 }
 
 .avatat_box {
-  height: 130px;
-  width: 130px;
+  height: 200px;
+  width: 200px;
   border: 1px solid #eee;
   border-radius: 50%;
   padding: 10px;
   box-shadow: 0 0 10px #ddd;
-  margin: 0.625rem auto;
+  margin-bottom: 30px;
   background-color: #fff;
 
   img {
@@ -101,12 +112,12 @@ const submitForm = () => {
   }
 }
 .info_form {
-  width: 300px;
-  margin: auto;
+  width: 360px;
 }
 .buttonStyle {
-  display: flex;
-  flex: 1;
-  justify-content: flex-end;
+  justify-content: center;
+}
+.el-form-item__content {
+  justify-content: center;
 }
 </style>

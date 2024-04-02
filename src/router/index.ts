@@ -10,7 +10,7 @@ const routes = [
   {
     path: '/home',
     component: () => import('@/view/Layout.vue'),
-    redirect: '/home/usersystem',
+    // redirect: '/home/usersystem',
     children: [
       {
         path: '/home/usersystem',
@@ -32,6 +32,18 @@ const routes = [
         path: '/home/newslist',
         component: () => import('@/view/layout/news/NewsList.vue')
       },
+      {
+        path: '/home/editNews',
+        component: () => import('@/view/layout/news/EditNews.vue')
+      },
+      {
+        path: '/home/qnrList',
+        component: () => import('@/view/layout/qnr/QnrList.vue')
+      },
+      {
+        path: '/home/editQnr',
+        component: () => import('@/view/layout/qnr/EditQnr.vue')
+      }
     ]
   }
 ];

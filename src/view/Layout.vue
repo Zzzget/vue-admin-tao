@@ -2,6 +2,7 @@
 import router from '@/router';
 import { useUsersStore } from '@/store';
 import { ref } from 'vue';
+import { memu } from '@/config/index';
 const activeIndex = ref('1');
 const userStore = useUsersStore();
 
@@ -32,7 +33,7 @@ const handleClose = (key: string, keyPath: string[]) => {
 <template>
   <div class="common-layout">
     <el-container style="height: 100%">
-      <el-header>
+      <el-header class="header">
         <el-menu
           :default-active="activeIndex"
           class="el-menu-demo"
@@ -67,13 +68,13 @@ const handleClose = (key: string, keyPath: string[]) => {
               @close="handleClose"
               style="height: 100%"
             >
-              <el-menu-item index="1" route="/home/usersystem">
+              <!-- <el-menu-item index="1" route="/home/usersystem">
                 <el-icon>
                   <user />
                 </el-icon>
                 <span>用户系统</span></el-menu-item
-              >
-              <el-sub-menu index="2">
+              > -->
+              <!-- <el-sub-menu index="2">
                 <template #title>
                   <el-icon>
                     <folder />
@@ -81,18 +82,23 @@ const handleClose = (key: string, keyPath: string[]) => {
                   <span>团队系统</span>
                 </template>
                 <el-menu-item index="2-1" route="/home/teamlist">团队列表</el-menu-item>
-              </el-sub-menu>
-              <el-sub-menu index="3">
+              </el-sub-menu> -->
+              <el-sub-menu :index="index + '1'" v-for="(item, index) in memu" :key="index">
                 <template #title>
                   <el-icon>
                     <folder />
                   </el-icon>
-                  <span>任务系统</span>
+                  <span>{{ item.title }}</span>
                 </template>
-                <el-menu-item index="3-1" route="/home/taskcategorize">任务分类</el-menu-item>
-                <el-menu-item index="3-2" route="/home/tasklist">任务列表</el-menu-item>
+                <el-menu-item
+                  :index="index + 1 + '-' + key + 1"
+                  :route="a.route"
+                  v-for="(a, key) in item.child"
+                  :key="key"
+                  >{{ a.title }}</el-menu-item
+                >
               </el-sub-menu>
-              <el-sub-menu index="4">
+              <!-- <el-sub-menu index="4">
                 <template #title>
                   <el-icon>
                     <folder />
@@ -100,7 +106,7 @@ const handleClose = (key: string, keyPath: string[]) => {
                   <span>新闻系统</span>
                 </template>
                 <el-menu-item index="4-1" route="/home/newslist">新闻列表</el-menu-item>
-              </el-sub-menu>
+              </el-sub-menu> -->
             </el-menu>
           </el-col>
         </el-aside>
@@ -116,14 +122,23 @@ const handleClose = (key: string, keyPath: string[]) => {
 .common-layout {
   min-width: 1280px;
   width: 100%;
-  height: calc(100vh - 20px);
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  box-sizing: border-box;
+
+  .header {
+    // padding: 0, 20px;
+    background-color: #545c64;
+  }
 
   .el-menu-demo {
     align-items: center;
 
     .heade-title-text {
       color: #fff;
-      margin-left: 10px;
+      // margin-left: 10px;
+      padding: 0;
       font-size: 24px;
     }
   }

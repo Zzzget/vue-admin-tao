@@ -1,6 +1,15 @@
 // 各种常用功能的方法
 
-function isValidKey(key: string | number | symbol, object: object): key is keyof typeof object {
+/**
+ * 解决对象使用动态key值出现的报错
+ * @param key
+ * @param object
+ * @returns
+ */
+export function isValidKey(
+  key: string | number | symbol,
+  object: object
+): key is keyof typeof object {
   return key in object;
 }
 

@@ -1,8 +1,20 @@
 //  封装axios请求方法
 import router from '@/router';
-import { useUsersStore } from '@/store/users';
+// import { useUsersStore } from '@/store/users';
 
-// import { useUsersStore } from '@/store';
+// 处理  类型“AxiosResponse<any, any>”上不存在属性“errorinfo”。ts(2339) 脑壳疼！关键一步。
+declare module 'axios' {
+  interface AxiosResponse<T = any> {
+    (config: AxiosResponse): Promise<any>;
+    (res: AxiosResponse): Promise<any>;
+    taskList: Array<Object>;
+    res: Array<Object>;
+    // 这里追加你的参数
+  }
+  export function create(config?: AxiosRequestConfig): AxiosInstance;
+}
+
+import { useUsersStore } from '@/store';
 import axios, { Method } from 'axios';
 import { ElMessage } from 'element-plus';
 const userStore = useUsersStore();
@@ -50,6 +62,6 @@ export default (url: string, method: Method | string, submitData?: object) => {
   return request({
     url,
     method,
-    [method.toLowerCase() === 'get' ? 'params' : 'data']: submitData
+    [['get', 'delete'].includes(method.toLowerCase(), 0) ? 'params' : 'data']: submitData
   });
 };
