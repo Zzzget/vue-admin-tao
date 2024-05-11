@@ -31,7 +31,7 @@
       </el-table-column>
     </el-table>
 
-    <el-dialog v-model="isVisible" title="编辑任务信息" width="60%">
+    <el-dialog v-model="isVisible" title="编辑问卷信息" width="60%">
       <el-form :model="editForm">
         <el-form-item label="题目" label-width="140px">
           <el-input v-model="editForm.problem" autocomplete="off" />
