@@ -68,6 +68,7 @@ import type { Ref } from 'vue';
 import { getNewsListServe } from '@/APIManger/news/index';
 import { FromData } from '@/type/index';
 import { el } from 'element-plus/es/locale';
+import { getTaskFrequencyTypesServe } from '@/APIManger/user/userInfo';
 
 const { appContext }: any = getCurrentInstance();
 const globalProxy = appContext.config.globalProperties;
