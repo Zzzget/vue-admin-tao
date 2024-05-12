@@ -26,7 +26,7 @@ export const memu: Array<memu> = [
     title: '新闻管理',
     child: [
       {
-        title: '编辑新闻',
+        title: '添加新闻',
         route: '/home/editNews'
       },
       {
