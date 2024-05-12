@@ -14,3 +14,6 @@ export const deleteQnrServe = (qnr_id: number) => {
 export const addQnrServe = (problem: string, option: Array<string>, fatherId: Array<string>) => {
   return request('/qnr/addQnr', 'post', { problem, option, fatherId });
 };
+
+// 编辑问卷
+export const editQnrServe = () => {};

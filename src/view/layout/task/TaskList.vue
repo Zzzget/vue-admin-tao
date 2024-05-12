@@ -86,7 +86,9 @@ const filterFrequencyTypes = (arr: Array<number>): Array<Object> => {
 const frequencyState = computed(() => {
   console.log('计算');
   return frequencyTypes.value.map((a: any) => {
-    if (editForm.frequency_list.includes(a.id)) {
+    console.log(editForm.frequency_list);
+
+    if (editForm.frequency_list?.includes(a.id)) {
       a.state = true;
     } else {
       a.state = false;
@@ -96,10 +98,13 @@ const frequencyState = computed(() => {
 });
 
 const onChangeFrequency = (val: boolean, id: number) => {
-  if (editForm.frequency_list.includes(id, 0)) {
-    editForm.frequency_list;
+  if (editForm.frequency_list?.includes(id, 0)) {
+    console.log(editForm.frequency_list.indexOf(id));
+    let a = editForm.frequency_list?.splice(editForm.frequency_list.indexOf(id), 1);
+    console.log(a);
+    return;
   }
-  editForm.frequency_list.push(id);
+  editForm.frequency_list?.push(id);
 };
 </script>
 
