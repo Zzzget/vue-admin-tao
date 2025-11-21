@@ -10,18 +10,15 @@
         ref="upload"
         drag
         action="#"
-        class="upload-box"
+        class="upload-box box"
         v-model:file-list="fileList"
-        list-type="picture-card"
         :on-preview="handlePictureCardPreview"
         :on-remove="handleRemove"
         :on-exceed="handleExceed"
         :auto-upload="false"
       >
         <el-icon class="el-icon--upload"><upload-filled /></el-icon>
-        <div class="el-upload__text">
-        将文件拖到此处或<br /><em>单击上载</em>
-      </div>
+        <div class="el-upload__text">将文件拖到此处或<br /><em>单击上载</em></div>
       </el-upload>
       <el-dialog v-model="dialogVisible">
         <img w-full :src="dialogImageUrl" alt="Preview Image" />
@@ -93,7 +90,7 @@ const resetInfo = () => {
 };
 </script>
 
-<style lang="scss" >
+<style lang="scss">
 .globalViewStyle {
   margin-bottom: 10px;
 }
@@ -112,5 +109,8 @@ const resetInfo = () => {
     width: 100%;
     height: 100%;
   }
+}
+.box {
+  display: flex;
 }
 </style>

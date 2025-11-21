@@ -15,12 +15,5 @@ const app = createApp(App);
 app.config.globalProperties.$message = ElMessage;
 app.use(UI);
 
-app.use(pinia).use(router);
-app
-  .use(ElementPlus, {
-    locale: zhCn
-  })
-  .mount('#app');
-for (const [key, component] of Object.entries(ElementPlusIconsVue)) {
-  app.component(key, component);
-}
+app.use(pinia).use(router).use(ElementPlus, { locale: zhCn }).mount('#app');
+Object.entries(ElementPlusIconsVue).forEach(([key, component]) => app.component(key, component));

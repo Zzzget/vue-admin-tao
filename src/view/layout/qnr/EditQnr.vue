@@ -25,7 +25,7 @@
         "
       />
 
-      <TagBox
+      <!-- <TagBox
         :data="item.father_id"
         @transferVal="
           val => {
@@ -37,7 +37,7 @@
             handleClose(key, index, 'father_id');
           }
         "
-      />
+      /> -->
     </el-form>
 
     <div class="addBtn">

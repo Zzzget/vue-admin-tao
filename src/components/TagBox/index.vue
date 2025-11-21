@@ -7,7 +7,7 @@
       v-if="inputVisible"
       ref="InputRef"
       v-model="newValue"
-      class="w-20"
+      class="w-20 input"
       size="small"
       @keyup.enter="AddTo"
       @blur="AddTo"
@@ -68,4 +68,8 @@ export default {
 };
 </script>
 
-<style></style>
+<style>
+.input {
+  width: 200px;
+}
+</style>
